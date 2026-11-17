@@ -1,29 +1,29 @@
+import { Link } from "react-router-dom";
 import styles from "./Header.module.css";
 
 function Header() {
   return (
     <header>
-      <img
-        className={styles.headerLogo}
-        src="/assets/logocolor.png"
-        alt="Myesports logo"
-      />
+      <Link to="/">
+        <img
+          className={styles.headerLogo}
+          src="/assets/logocolor.png"
+          alt="Myesports logo"
+        />
+      </Link>
       <nav className={styles.headerMenu}>
         <input
           className={styles.headerMenuSearchbar}
           type="search"
           placeholder="Search..."
-          aria-label="Search bar" 
+          aria-label="Search bar"
         />
-        <a className={styles.headerMenuLink} href="index.html">
+        <Link className={styles.headerMenuLink} to="/">
           Home
-        </a>
-        <button
-          className={styles.loginButton}
-          href="/login"
-        >
+        </Link>
+        <Link className={styles.loginLink} to="/login">
           Log in
-        </button>
+        </Link>
       </nav>
     </header>
   );

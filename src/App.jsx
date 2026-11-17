@@ -1,16 +1,19 @@
-import styles from "./App.module.css";
-
-import { Header, Footer, HomeHero, OptionsForm } from "./components";
+import { Routes, Route } from "react-router-dom";
+import { Header, Footer } from "./components";
+import { Home } from "./pages";
 
 function App() {
   return (
     <>
       <Header />
       <main>
-        <HomeHero />
-        <section className={styles.homeCardContainer}>
-          <OptionsForm />
-        </section>
+        <Routes>
+          <Route path="/" element={<Home/>}/>
+          <Route path="/results" element={<></>}/>
+          <Route path="/login" element={<></>}/>
+          <Route path="/about" element={<></>}/>
+          <Route path="/contact" element={<></>}/>
+        </Routes>
       </main>
       <Footer />
     </>
