@@ -1,4 +1,4 @@
-import { HomeHero, OptionsForm } from "../../components";
+import { HomeHero, MultiStepForm } from "../../components";
 import styles from "./Home.module.css";
 
 function Home() {
@@ -6,7 +6,7 @@ function Home() {
     <>
       <HomeHero />
       <section className={styles.homeCardContainer}>
-        <OptionsForm />
+        <MultiStepForm />
       </section>
     </>
   );
