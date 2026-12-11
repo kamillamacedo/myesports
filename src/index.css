@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Bakbak+One&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+    --background-color: #f6f6fa;
+    --primary-color: #FFFFFF;
+    --secondary-color: #161343;
+    --tertiary-color: #4F46E5;
+    --quaternary-color: #6B7280;
+
+    --primary-font: "Inter", sans-serif;
+    --secondary-font: "Bakbak One", sans-serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 100vw;
+    background-color: var(--background-color);
+}
+
+main {
+    min-height: 90vh;
+}
+
+
+/* ------------------------- */
+
+
+.results-card__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2%;
+    gap: 30px;
+}
+
+.results-card {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--primary-color);
+    min-width: 25%;
+    width: fit-content;
+    height: fit-content;
+    padding: 1%;
+    border-radius: 16px;
+    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.results-card__date {
+    font-family: var(--primary-font);
+    font-weight: 800;
+}
+
+.results-card__matches {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+
+    background-color: var(--secondary-color);
+    border: solid 13px var(--secondary-color);
+    border-radius: 8px;
+    gap: 13px;
+
+    font-family: var(--secondary-font);
+
+}
+
+.results-card__matches-container {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--primary-color);
+
+}
+
+.results-card__matches-container__info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+
+}
+
+.results-card__matches-container__info__time {
+    color: var(--tertiary-color);
+    font-size: 2.18rem;
+}
+
+.results-card__matches-container__info__versus {
+    color: var(--quaternary-color);
+    font-size: 1rem;
+
+
+}
+
+.results-card__matches__championship {
+    background-color: #E3E1EB;
+    color: var(--quaternary-color);
+
+    text-align: center;
+}
+
+
+@media (max-width: 569px) {
+
+
+    .results-card__container {
+        margin: 1em;
+        gap: 1em;
+    }
+
+    .results-card {
+
+        width: 80vw;
+        padding: 10px;
+        margin: 0;
+    }
+
+    .results-card__matches-container__info {
+        padding: 10px;
+        gap: 15px;
+    }
+}
