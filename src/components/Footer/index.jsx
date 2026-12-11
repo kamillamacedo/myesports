@@ -5,9 +5,12 @@ function Footer() {
     <footer>
       <img
         className={styles.footerLogo}
-        src="assets\logo-hor-white.svg"
+        src="assets\logos\logo-hor-white.svg"
         alt="Myesports logo"
       />
+      <p className={styles.disclaimer}>
+        © 2026 MyEsports. All rights reserved.
+      </p>
       <div className={styles.footerLinksContainer}>
         <a className={styles.footerLink} href="/about">
           About

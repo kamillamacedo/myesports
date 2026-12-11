@@ -1,96 +1,46 @@
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    background-color: #FFFFFF;
-
-    height: 7vh;
-    width: 100%;
-    border: 1px solid rgba(136, 128, 128, 0.7);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9375rem 3rem;
+  background-color: var(--secondary-color);
+  min-height: 4.5rem;
+  border-bottom: 1px solid #374151;
 }
 
 .headerLogo {
-    min-width: 100px;
-    max-width: 8em;
-    margin: 1em;
+  width: 10rem;
+  height: auto;
 }
 
 .headerMenu {
-    display: flex;
-    gap: 1em;
-    align-items: center;
-    margin: 1em;
-}
-
-.headerMenuSearchbar {
-    background-color: var(--background-color);
-    color: var(--quaternary-color);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    border: none;
-    width: 70%;
-
-}
-
-.headerMenuSearchbar::placeholder{
-    font-family: var(--primary-font);
-    font-size: 1rem;
-    text-align: end;
-    background: url("../assets/SmallGrayMagnifyingglass2.png") no-repeat;
-}
-
-
-.headerMenuSearchbar:hover {
-    background-color: #dadce0
+  display: flex;
+  gap: 2rem;
+  align-items: center;
 }
 
 .headerMenuLink {
-    font-family: var(--primary-font);
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--secondary-color);
-    text-decoration: none;
-    cursor: pointer;
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1.25em;
+  font-family: var(--primary-font);
 }
 
 .loginLink {
-    background-color: var(--secondary-color);
-    color: var(--primary-color);
-    padding: 0.4rem;
-    border-radius: 10px;
-    text-align: center;
-    width: 6rem;
-    font-family: var(--primary-font);
-    font-size: 1.25rem;
-    font-weight: 800;
-    cursor: pointer;
-    text-decoration: none;
+  color: var(--primary-color);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--primary-font);
+  font-size: 1.25em;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--tertiary-color);
+  text-align: center;
+  
+  cursor: pointer;
+  text-decoration: none;
 }
 
 @media (max-width: 569px) {
-    
-    header{
-        height: 3rem;
-    }
-
-    .headerMenuLink {
-        font-size: 0.7rem;
-    }
-
-    .headerMenuSearchbar{
-        font-size: 0.7rem;
-        width: 5em;
-    }
-
-    .headerMenuSearchbar::placeholder{
-        color: transparent;
-        margin: 0;
-    }
-
-    .loginButton {
-        width: 3rem;
-    }
 
 }

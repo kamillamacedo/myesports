@@ -7,17 +7,11 @@ function Header() {
       <Link to="/">
         <img
           className={styles.headerLogo}
-          src="/assets/logo-hor-purple.svg"
-          alt="Myesports logo"
+          src="/assets/logos/logo-ver-white.svg"
+          alt="MyEsports white logo"
         />
       </Link>
       <nav className={styles.headerMenu}>
-        <input
-          className={styles.headerMenuSearchbar}
-          type="search"
-          placeholder="Search..."
-          aria-label="Search bar"
-        />
         <Link className={styles.headerMenuLink} to="/">
           Home
         </Link>

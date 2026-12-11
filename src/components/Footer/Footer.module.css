@@ -1,36 +1,40 @@
 footer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 10vh;
-    background-color: var(--secondary-color);
-    padding: 8px;
-    gap: 3%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3rem;
+  background-color: var(--secondary-color);
+  min-height: 6.5rem;
 }
 
 .footerLogo{
-    width: 5em;
+    width: 5.5rem;
+}
 
+.disclaimer{
+    color: #ffffffb3;
+    font-family: var(--primary-font);
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-regular);
 }
 
 .footerLinksContainer{
     display: flex;
     text-align: center;
-    gap: 25px;
+    gap: 32px;
     cursor: pointer;
 }
 
 .footerLink{
     color: var(--primary-color);
     font-family: var(--primary-font);
-    font-size: 0.75rem;
+    font-size: 1rem;
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
 }
 
 @media (max-width: 569px) {
 
-    footer{
-        height: 3rem;
-    }
+   
     
 }
