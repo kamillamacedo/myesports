@@ -1,14 +1,11 @@
-import { HomeHero, MultiStepForm } from "../../components";
+import { MultiStepForm } from "../../components";
 import styles from "./Home.module.css";
 
 function Home() {
   return (
-    <>
-      <HomeHero />
-      <section className={styles.homeCardContainer}>
+      <div className={styles.homeContainer}>
         <MultiStepForm />
-      </section>
-    </>
+      </div>
   );
 }
 
