@@ -7,7 +7,7 @@ function Header() {
       <Link to="/">
         <img
           className={styles.headerLogo}
-          src="/assets/logocolor.png"
+          src="/assets/logo-hor-purple.svg"
           alt="Myesports logo"
         />
       </Link>
