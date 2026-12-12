@@ -1,50 +1,8 @@
 import { useState } from "react";
-import styles from "./Form.module.css";
+import { Stepper } from "./Stepper";
+import styles from "./SelectionForm.module.css";
 
-const sports = [
-  {
-    id: 1,
-    name: "Valorant",
-  },
-
-  {
-    id: 2,
-    name: "Counter-Strike 2",
-  },
-
-  {
-    id: 3,
-    name: "League of Legends",
-  },
-];
-
-const suggestionsBySport = {
-  Valorant: {
-    championship: [
-      "VCT Americas",
-      "VCT Masters",
-      "VALORANT Champions",
-      "Game Changers",
-    ],
-    team: ["LOUD", "Sentinels", "FURIA", "Fnatic"],
-    player: ["aspas", "TenZ", "Less", "Boaster"],
-  },
-  "Counter-Strike 2": {
-    championship: [
-      "IEM Katowice",
-      "BLAST Premier",
-      "PGL Major",
-      "ESL Pro League",
-    ],
-    team: ["FURIA", "NAVI", "FaZe Clan", "MIBR"],
-    player: ["FalleN", "KSCERATO", "s1mple", "ZywOo"],
-  },
-  "League of Legends": {
-    championship: ["CBLOL", "Worlds", "LCK", "MSI"],
-    team: ["LOUD", "paiN Gaming", "T1", "G2 Esports"],
-    player: ["Faker", "tinowns", "Caps", "brTT"],
-  },
-};
+import { games, suggestionsByGame } from "../data/gamesData";
 
 function InputGroup({ id, label, ...props }) {
   return (
@@ -58,23 +16,33 @@ function InputGroup({ id, label, ...props }) {
   );
 }
 
-function SportStep(props) {
+function GameSelection(props) {
   return (
-    <div>
-      <legend className={styles.sportCardTitle}>Choose your sport:</legend>
-      {sports.map(function (item) {
+    <div className={styles.gameCardContainer}>
+      <legend className={styles.gameCardTitle}>
+        Which game do you follow?
+      </legend>
+      <p>Select you favorite game to discover upcoming matches.</p>
+
+      {games.map(function (item) {
         return (
-          <div key={item.id}>
+          <div key={item.id} className={styles.gameCard}>
             <label htmlFor={item.id}>
               <span>{item.name}</span>
               <input
                 type="radio"
                 onChange={() => {
-                  props.setStep(props.step + 1);
-                  props.setFilters({ ...props.filters, sport: item.name,championship: "", team: "", player: ""});
+                  props.setCurrentStep(props.currentStep + 1);
+                  props.setFilters({
+                    ...props.filters,
+                    game: item.name,
+                    championship: "",
+                    team: "",
+                    player: "",
+                  });
                 }}
                 id={item.id}
-                name="sport"
+                name="game"
               />
             </label>
           </div>
@@ -94,9 +62,13 @@ function FilterStep(props) {
         placeholder={props.placeholder}
         value={props.filters[props.field]}
         onChange={(e) => {
-          props.setFilters({ ...props.filters, [props.field]: e.target.value });
+          props.setFilters({
+            ...props.filters,
+            [props.field]: e.target.value,
+          });
         }}
       />
+
       <ul className={styles.filterStepSuggestions}>
         {props.suggestions?.map((suggestion) => (
           <li key={suggestion}>
@@ -114,11 +86,19 @@ function FilterStep(props) {
           </li>
         ))}
       </ul>
+
       <div className={styles.filterButtons}>
-        <button type="button" onClick={() => props.setStep(props.step - 1)}>
+        <button
+          type="button"
+          onClick={() => props.setCurrentStep(props.currentStep - 1)}
+        >
           Back
         </button>
-        <button type="button" onClick={() => props.setStep(props.step + 1)}>
+
+        <button
+          type="button"
+          onClick={() => props.setCurrentStep(props.currentStep + 1)}
+        >
           Next
         </button>
       </div>
@@ -126,71 +106,102 @@ function FilterStep(props) {
   );
 }
 
-export function MultiStepForm() {
-  const [step, setStep] = useState(1);
+export function SelectionForm() {
+  const [currentStep, setCurrentStep] = useState(1);
 
   const [filters, setFilters] = useState({
-    sport: "",
+    game: "",
     championship: "",
     team: "",
     player: "",
   });
 
+  const steps = [
+    {
+      name: "Game",
+      id: 1,
+      required: true,
+      currentStep: { currentStep },
+    },
+    {
+      name: "Championship",
+      id: 2,
+      required: false,
+      currentStep: { currentStep },
+    },
+    {
+      name: "Team",
+      id: 3,
+      required: false,
+      currentStep: { currentStep },
+    },
+    {
+      name: "Player",
+      id: 4,
+      required: false,
+      currentStep: { currentStep },
+    },
+  ];
+
   function renderStep() {
-    switch (step) {
+    switch (currentStep) {
       case 1:
         return (
-          <SportStep
-            step={step}
-            setStep={setStep}
+          <GameSelection
+            currentStep={currentStep}
+            setCurrentStep={setCurrentStep}
             filters={filters}
             setFilters={setFilters}
           />
         );
+
       case 2:
         return (
           <FilterStep
             field="championship"
             label="Championship"
             placeholder="Select a championship (optional)"
-            suggestions={suggestionsBySport[filters.sport]?.championship || []}
-            step={step}
+            suggestions={suggestionsByGame[filters.game]?.championship || []}
+            currentStep={currentStep}
             filters={filters}
             setFilters={setFilters}
-            setStep={setStep}
+            setCurrentStep={setCurrentStep}
           />
         );
+
       case 3:
         return (
           <FilterStep
             field="team"
             label="Team"
             placeholder="Select a team (optional)"
-            suggestions={suggestionsBySport[filters.sport]?.team || []}
-            step={step}
+            suggestions={suggestionsByGame[filters.game]?.team || []}
+            currentStep={currentStep}
             filters={filters}
             setFilters={setFilters}
-            setStep={setStep}
+            setCurrentStep={setCurrentStep}
           />
         );
+
       case 4:
         return (
           <FilterStep
             field="player"
             label="Player"
             placeholder="Select a player (optional)"
-            suggestions={suggestionsBySport[filters.sport]?.player || []}
-            step={step}
+            suggestions={suggestionsByGame[filters.game]?.player || []}
+            currentStep={currentStep}
             filters={filters}
             setFilters={setFilters}
-            setStep={setStep}
+            setCurrentStep={setCurrentStep}
           />
         );
+
       default:
         return (
-          <SportStep
-            step={step}
-            setStep={setStep}
+          <GameSelection
+            currentStep={currentStep}
+            setCurrentStep={setCurrentStep}
             filters={filters}
             setFilters={setFilters}
           />
@@ -198,5 +209,15 @@ export function MultiStepForm() {
     }
   }
 
-  return <div>{renderStep()}</div>;
+  return (
+    <div className={styles.mainContainer}>
+      <Stepper
+        steps={steps}
+        currentStep={currentStep}
+        setCurrentStep={setCurrentStep}
+        filters={filters}
+      />
+      {renderStep()}
+    </div>
+  );
 }
