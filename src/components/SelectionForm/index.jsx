@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Stepper } from "./Stepper";
+import { GameSelection } from "./GameSelection";
 import styles from "./SelectionForm.module.css";
 
 import { games, suggestionsByGame } from "../data/gamesData";
@@ -12,42 +13,6 @@ function InputGroup({ id, label, ...props }) {
       </label>
 
       <input id={id} name={id} className={styles.inputGroupInput} {...props} />
-    </div>
-  );
-}
-
-function GameSelection(props) {
-  return (
-    <div className={styles.gameCardContainer}>
-      <legend className={styles.gameCardTitle}>
-        Which game do you follow?
-      </legend>
-      <p>Select you favorite game to discover upcoming matches.</p>
-
-      {games.map(function (item) {
-        return (
-          <div key={item.id} className={styles.gameCard}>
-            <label htmlFor={item.id}>
-              <span>{item.name}</span>
-              <input
-                type="radio"
-                onChange={() => {
-                  props.setCurrentStep(props.currentStep + 1);
-                  props.setFilters({
-                    ...props.filters,
-                    game: item.name,
-                    championship: "",
-                    team: "",
-                    player: "",
-                  });
-                }}
-                id={item.id}
-                name="game"
-              />
-            </label>
-          </div>
-        );
-      })}
     </div>
   );
 }
@@ -148,8 +113,8 @@ export function SelectionForm() {
       case 1:
         return (
           <GameSelection
+            games={games}
             currentStep={currentStep}
-            setCurrentStep={setCurrentStep}
             filters={filters}
             setFilters={setFilters}
           />
@@ -210,7 +175,7 @@ export function SelectionForm() {
   }
 
   return (
-    <div className={styles.mainContainer}>
+    <form className={styles.mainContainer}>
       <Stepper
         steps={steps}
         currentStep={currentStep}
@@ -218,6 +183,6 @@ export function SelectionForm() {
         filters={filters}
       />
       {renderStep()}
-    </div>
+    </form>
   );
 }

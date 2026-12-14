@@ -5,7 +5,11 @@
   padding: 1.56rem 0;
   align-items: center;
   gap:1.25rem;
+  width: 800px;
+  margin: 0 auto;
 }
+
+/* ------------------------- */
 
 fieldset {
   border: none;
