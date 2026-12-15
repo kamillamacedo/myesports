@@ -18,6 +18,9 @@ function InputGroup({ id, label, ...props }) {
     </div>
   );
 }
+function handleSubmit(e) {
+  e.preventDefault();
+}
 
 function FilterStep(props) {
   return (
@@ -161,7 +164,7 @@ export function SelectionForm() {
   }
 
   return (
-    <form className={styles.mainContainer}>
+    <form className={styles.mainContainer} onSubmit={handleSubmit}>
       <Stepper
         steps={steps}
         currentStep={currentStep}
@@ -171,6 +174,7 @@ export function SelectionForm() {
       <div className={styles.formContainer}>
         {renderStep()}
         <FormNavigation
+          steps={steps}
           currentStep={currentStep}
           setCurrentStep={setCurrentStep}
         />

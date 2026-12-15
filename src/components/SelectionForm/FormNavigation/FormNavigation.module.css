@@ -1,0 +1,40 @@
+.navContainer {
+  display: flex;
+  width: 100%;
+}
+
+.navFormButton {
+  font-family: var(--primary-font);
+  font-weight: var(--font-weight-semibold);
+  font-size: 1.125rem;
+  padding: 0.625rem 0.938rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.backButton {
+  border: solid 1px var(--tertiary-color);
+  background-color: var(--primary-color);
+  color: var(--tertiary-color);
+}
+
+.nextButton {
+  border: none;
+  color: var(--primary-color);
+  background-color: var(--tertiary-color);
+  margin-left: auto;
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: solid 1px var(--primary-color);
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  margin-left: auto
+}
+
+.calendarLogo {
+  width: 1.5rem;
+}
