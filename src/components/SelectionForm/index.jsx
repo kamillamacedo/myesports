@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Stepper } from "./Stepper";
 import { GameSelection } from "./GameSelection";
+import { FormNavigation } from "./FormNavigation";
+
 import styles from "./SelectionForm.module.css";
 
 import { games, suggestionsByGame } from "../data/gamesData";
@@ -51,22 +53,6 @@ function FilterStep(props) {
           </li>
         ))}
       </ul>
-
-      <div className={styles.filterButtons}>
-        <button
-          type="button"
-          onClick={() => props.setCurrentStep(props.currentStep - 1)}
-        >
-          Back
-        </button>
-
-        <button
-          type="button"
-          onClick={() => props.setCurrentStep(props.currentStep + 1)}
-        >
-          Next
-        </button>
-      </div>
     </div>
   );
 }
@@ -183,6 +169,10 @@ export function SelectionForm() {
         filters={filters}
       />
       {renderStep()}
+      <FormNavigation
+        currentStep={currentStep}
+        setCurrentStep={setCurrentStep}
+      />
     </form>
   );
 }
