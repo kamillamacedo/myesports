@@ -1,11 +1,7 @@
 .gameCardContainer {
   display: flex;
   flex-direction: column;
-  padding: 2.5rem;
   gap: 1.875rem;
-  background-color: var(--primary-color);
-  border-radius: 1rem;
-  border: 1px solid var(--border-color);
   width: 100%;
 }
 
@@ -47,11 +43,13 @@
 }
 
 .gameCard:hover {
-  border: 2px solid var(--tertiary-color);
+  border-color: var(--tertiary-color);
+  box-shadow: 0 0 0px 1px var(--tertiary-color);
 }
 
 .gameCard:has(input:checked) {
-  border: 2px solid var(--tertiary-color);
+  border-color: var(--tertiary-color);
+  box-shadow: 0 0 0px 1px var(--tertiary-color);
   background-color: #f5f4ff;
 }
 

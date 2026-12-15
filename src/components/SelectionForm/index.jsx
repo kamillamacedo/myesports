@@ -168,11 +168,13 @@ export function SelectionForm() {
         setCurrentStep={setCurrentStep}
         filters={filters}
       />
-      {renderStep()}
-      <FormNavigation
-        currentStep={currentStep}
-        setCurrentStep={setCurrentStep}
-      />
+      <div className={styles.formContainer}>
+        {renderStep()}
+        <FormNavigation
+          currentStep={currentStep}
+          setCurrentStep={setCurrentStep}
+        />
+      </div>
     </form>
   );
 }
