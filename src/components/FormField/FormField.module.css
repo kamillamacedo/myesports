@@ -1,0 +1,23 @@
+.fieldContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
+}
+
+.inputGroupLabel {
+  color: black;
+}
+
+.inputGroupInput {
+  color: var(--quaternary-color);
+  background-color: var(--background-color);
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-family: var(--primary-font);
+}
+
+.inputGroupInput:hover {
+  background-color: #dadce0;
+}

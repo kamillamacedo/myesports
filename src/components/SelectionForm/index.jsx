@@ -1,63 +1,52 @@
 import { useState } from "react";
 import { Stepper } from "./Stepper";
+import { CardText } from "./CardText";
 import { GameSelection } from "./GameSelection";
 import { FormNavigation } from "./FormNavigation";
+import { FilterStep } from "./FilterStep";
 
 import styles from "./SelectionForm.module.css";
 
 import { games, suggestionsByGame } from "../data/gamesData";
 
-function InputGroup({ id, label, ...props }) {
-  return (
-    <div className={styles.inputGroup}>
-      <label htmlFor={id} className={styles.inputGroupLabel}>
-        {label}
-      </label>
+ const steps = [
+    {
+      name: "Game",
+      id: 1,
+      required: true,
+      title: "Which game do you follow?",
+      subtitle: "Select your favorite game to discover upcoming matches.",
+      titleId:"gameSelectionTitle",
+    },
+    {
+      name: "Championship",
+      id: 2,
+      required: false,
+      title:"Which championship do you follow?",
+      subtitle: "Select a championship or type a name (optional).",
+      titleId:"championshipSelectionTitle",
+    },
+    {
+      name: "Team",
+      id: 3,
+      required: false,
+      title:"Which team do you follow?",
+      subtitle: "Select a team or type a name (optional).",
+      titleId:"teamSelectionTitle",
+    },
+    {
+      name: "Player",
+      id: 4,
+      required: false,
+      title:"Which player do you follow?",
+      subtitle: "Select a player or type a name (optional).",
+      titleId:"playerSelectionTitle",
+    },
+  ];
 
-      <input id={id} name={id} className={styles.inputGroupInput} {...props} />
-    </div>
-  );
-}
+
 function handleSubmit(e) {
   e.preventDefault();
-}
-
-function FilterStep(props) {
-  return (
-    <div>
-      <InputGroup
-        id={props.field}
-        label={props.label}
-        type="text"
-        placeholder={props.placeholder}
-        value={props.filters[props.field]}
-        onChange={(e) => {
-          props.setFilters({
-            ...props.filters,
-            [props.field]: e.target.value,
-          });
-        }}
-      />
-
-      <ul className={styles.filterStepSuggestions}>
-        {props.suggestions?.map((suggestion) => (
-          <li key={suggestion}>
-            <button
-              type="button"
-              onClick={(e) => {
-                props.setFilters({
-                  ...props.filters,
-                  [props.field]: suggestion,
-                });
-              }}
-            >
-              {suggestion}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
 }
 
 export function SelectionForm() {
@@ -70,43 +59,19 @@ export function SelectionForm() {
     player: "",
   });
 
-  const steps = [
-    {
-      name: "Game",
-      id: 1,
-      required: true,
-      currentStep: { currentStep },
-    },
-    {
-      name: "Championship",
-      id: 2,
-      required: false,
-      currentStep: { currentStep },
-    },
-    {
-      name: "Team",
-      id: 3,
-      required: false,
-      currentStep: { currentStep },
-    },
-    {
-      name: "Player",
-      id: 4,
-      required: false,
-      currentStep: { currentStep },
-    },
-  ];
+  const activeStep= steps.find((step)=> step.id === currentStep);
 
   function renderStep() {
     switch (currentStep) {
       case 1:
         return (
-          <GameSelection
-            games={games}
-            currentStep={currentStep}
-            filters={filters}
-            setFilters={setFilters}
-          />
+            <GameSelection
+              games={games}
+              currentStep={currentStep}
+              filters={filters}
+              setFilters={setFilters}
+              titleId={activeStep.titleId}
+            />
         );
 
       case 2:
@@ -154,8 +119,8 @@ export function SelectionForm() {
       default:
         return (
           <GameSelection
+            games={games}
             currentStep={currentStep}
-            setCurrentStep={setCurrentStep}
             filters={filters}
             setFilters={setFilters}
           />
@@ -172,6 +137,7 @@ export function SelectionForm() {
         filters={filters}
       />
       <div className={styles.formContainer}>
+        <CardText title={activeStep.title} subtitle={activeStep.subtitle} titleId={activeStep.titleId}/>
         {renderStep()}
         <FormNavigation
           steps={steps}

@@ -4,16 +4,8 @@ export function GameSelection(props) {
   return (
     <fieldset
       className={styles.gameCardContainer}
-      aria-labelledby="gameSelectionTitle"
+      aria-labelledby={props.titleId}
     >
-      <div className={styles.gameCardTextContainer}>
-        <h1 className={styles.gameCardContainer__title} id="gameSelectionTitle">
-          Which game do you follow?
-        </h1>
-        <p className={styles.gameCardContainer__subtitle}>
-          Select your favorite game to discover upcoming matches.
-        </p>
-      </div>
 
       <div className={styles.cardsContainer}>
         {props.games.map(function (item) {
