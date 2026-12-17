@@ -6,9 +6,10 @@ export function FilterStep(props) {
     <div>
       <FormField
         id={props.field}
-        label={props.label}
+        aria-label={props.label}
         type="text"
         placeholder={props.placeholder}
+        iconSrc="..\assets\icons\search-icon.svg" 
         value={props.filters[props.field]}
         onChange={(e) => {
           props.setFilters({

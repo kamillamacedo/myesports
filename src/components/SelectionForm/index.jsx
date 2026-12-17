@@ -79,7 +79,7 @@ export function SelectionForm() {
           <FilterStep
             field="championship"
             label="Championship"
-            placeholder="Select a championship (optional)"
+            placeholder="Search for a championship..."
             suggestions={suggestionsByGame[filters.game]?.championship || []}
             currentStep={currentStep}
             filters={filters}
@@ -93,7 +93,7 @@ export function SelectionForm() {
           <FilterStep
             field="team"
             label="Team"
-            placeholder="Select a team (optional)"
+            placeholder="Search for a team..."
             suggestions={suggestionsByGame[filters.game]?.team || []}
             currentStep={currentStep}
             filters={filters}
@@ -107,7 +107,7 @@ export function SelectionForm() {
           <FilterStep
             field="player"
             label="Player"
-            placeholder="Select a player (optional)"
+            placeholder="Search for a player..."
             suggestions={suggestionsByGame[filters.game]?.player || []}
             currentStep={currentStep}
             filters={filters}
