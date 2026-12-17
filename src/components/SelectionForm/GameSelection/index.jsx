@@ -14,7 +14,7 @@ export function GameSelection(props) {
               <label htmlFor={item.id}>
                 <img
                   className={styles.gameCardLogo}
-                  src="../assets/icons/game-logo-placeholder.svg"
+                  src="/assets/icons/img-placeholder.svg"
                   alt={item.name}
                 />
                 <span className={styles.gameCardTitle}>{item.name}</span>

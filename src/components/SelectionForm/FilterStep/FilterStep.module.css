@@ -1,0 +1,61 @@
+.filterContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.875rem;
+  padding: 1.875rem 0 0;
+}
+
+.suggestionsContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.625rem;
+  gap: 0.625rem;
+}
+.suggestionsLabel {
+  font-family: var(--primary-font);
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  color: #374151;
+}
+
+.suggestionsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.suggestionsList li {
+  list-style: none;
+}
+
+.suggestionsChip {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem 1rem;
+  padding: 0.625rem;
+  background-color: var(--background-color);
+  font-family: var(--primary-font);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  color: #374151;
+  border: solid 1px var(--border-color);
+  border-radius: 1rem;
+}
+
+.suggestionsChip:hover {
+  background-color: #dadce0;
+}
+
+.suggestionsChip:focus {
+  border-color: color-mix(in srgb, var(--tertiary-color) 50%, transparent);
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--tertiary-color) 50%, transparent);
+}
+
+.chipImage {
+  width: 2.75rem;
+  border-radius: 50%;
+  border: solid 1px #6b7280;
+  background-color: #e5e7eb;
+}
